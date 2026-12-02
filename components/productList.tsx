@@ -7,6 +7,7 @@ import Link from "next/link";
 import { useState } from "react";
 import ProductDetailCard from "./productDetail";
 import { useMediaQuery } from "usehooks-ts";
+import { redirect } from "next/navigation";
 
 type Props = {
     products: Product[]
@@ -58,6 +59,7 @@ export default function ProductList({ products }: Props) {
                             variant="SECONDARY"
                         />
                     ))}
+                    <Button onClick={() => redirect('/products/create')}>Add Product</Button>
                 </div>
 
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 m-4">

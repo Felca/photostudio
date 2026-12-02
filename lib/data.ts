@@ -1,4 +1,6 @@
 import { createClient } from './supabase/server'
+
+// test_products interface
 export interface Product {
   id: string
   name: string
@@ -65,6 +67,15 @@ export async function getProductById(product_id: string) {
   console.log(data)
 
   return data as Product
+}
+
+export async function addProduct(newProduct: Product) {
+  const supabase = await createClient()
+
+  const { data, error } = await supabase
+    .from('test_products')
+    .insert([newProduct])
+    .select()
 }
 
 // vercel link:
